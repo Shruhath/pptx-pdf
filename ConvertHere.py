@@ -26,6 +26,14 @@ folder_path = os.path.dirname(real_path)
 #%% Add final slash at end
 folder_path += "\\"
 
+#%% Ask for output directory
+output_folder_path = input("Enter the directory path to save the converted PDFs (leave blank for current directory): ").strip()
+if not output_folder_path:
+    output_folder_path = folder_path
+
+# Ensure output directory exists
+os.makedirs(output_folder_path, exist_ok=True)
+
 #%% Get files in input folder
 input_file_paths = os.listdir(folder_path)
 
@@ -52,7 +60,7 @@ for input_file_name in input_file_paths:
     file_name = os.path.splitext(input_file_name)[0]
     
     # Create output file path
-    output_file_path = os.path.join(folder_path, file_name + ".pdf")
+    output_file_path = os.path.join(output_folder_path, file_name + ".pdf")
     
     # Save as PDF (formatType = 32)
     slides.SaveAs(output_file_path, 32)
