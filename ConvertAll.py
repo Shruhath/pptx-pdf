@@ -18,8 +18,21 @@ import os
 import comtypes.client
 
 #%% Get console arguments
-input_folder_path = sys.argv[1]
-output_folder_path = sys.argv[2]
+if len(sys.argv) > 2:
+    input_folder_path = sys.argv[1]
+    output_folder_path = sys.argv[2]
+elif len(sys.argv) > 1:
+    input_folder_path = sys.argv[1]
+    output_folder_path = input("Enter output directory path: ").strip()
+else:
+    input_folder_path = input("Enter input directory path (containing PPTs): ").strip()
+    output_folder_path = input("Enter output directory path: ").strip()
+
+# Default to current directory if not provided
+if not input_folder_path:
+    input_folder_path = "."
+if not output_folder_path:
+    output_folder_path = "."
 
 #%% Convert folder paths to Windows format
 input_folder_path = os.path.abspath(input_folder_path)
